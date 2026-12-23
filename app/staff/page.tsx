@@ -148,7 +148,7 @@ export default function Staff() {
             </div>
           ))}
         </div>
-                <Dashboard rows={rows} />~
+                <Dashboard rows={rows} />
         <div className="flex flex-wrap gap-2">
           {["All", "Today", ...statuses].map((s) => (
             <button key={s} onClick={() => setView(s)}
