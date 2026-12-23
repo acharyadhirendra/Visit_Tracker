@@ -25,7 +25,7 @@ function WhatsApp({ v }: { v: Visit }) {
   if (v.status === "Confirmed" && due) {
     label = "Send reminder";
     text = `Namaste ${v.name}, a reminder of your visit to our ${v.branch} branch: ${nice(v.visit_at)}. See you soon!`;
-  } else if (v.status === "Confirmed") {
+  } else if (v.status === "Interested") {
     label = "Send confirmation";
     text = `Namaste ${v.name}, your visit to our ${v.branch} branch for ${v.item} is on ${nice(v.visit_at)}. Does this work?`;
   } else if (v.status === "Missed") {
@@ -148,7 +148,7 @@ export default function Staff() {
             </div>
           ))}
         </div>
-                <Dashboard rows={rows} />
+                <Dashboard rows={rows} />~
         <div className="flex flex-wrap gap-2">
           {["All", "Today", ...statuses].map((s) => (
             <button key={s} onClick={() => setView(s)}
